@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMDB Sentiment Analyzer — LSTM</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <span class="badge">LSTM Deep Learning Model</span>
+      <h1>IMDB Movie Review Sentiment</h1>
+      <p>Enter a movie review below to predict whether it is Positive or Negative.</p>
+    </header>
+
+    <section class="card">
+      <label for="reviewInput" class="label">Movie Review</label>
+      <textarea
+        id="reviewInput"
+        rows="5"
+        placeholder="e.g. This movie was absolutely brilliant! The acting and storyline kept me hooked from start to finish."
+      ></textarea>
+
+      <div class="samples">
+        <span>Try sample:</span>
+        <button type="button" class="sample-btn" data-sample="positive">Positive</button>
+        <button type="button" class="sample-btn" data-sample="negative">Negative</button>
+      </div>
+
+      <div class="actions">
+        <button id="predictBtn" type="button">Analyze Sentiment</button>
+        <button id="clearBtn" type="button" class="secondary">Clear</button>
+      </div>
+
+      <div id="errorBox" class="error hidden"></div>
+
+      <div id="resultBox" class="result hidden">
+        <div class="result-header">
+          <span id="sentimentBadge" class="sentiment-badge"></span>
+          <span id="confidenceText" class="confidence"></span>
+        </div>
+        <div class="bars">
+          <div class="bar-row">
+            <span>Positive</span>
+            <div class="bar-track"><div id="posBar" class="bar-fill pos"></div></div>
+            <span id="posPct">0%</span>
+          </div>
+          <div class="bar-row">
+            <span>Negative</span>
+            <div class="bar-track"><div id="negBar" class="bar-fill neg"></div></div>
+            <span id="negPct">0%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
